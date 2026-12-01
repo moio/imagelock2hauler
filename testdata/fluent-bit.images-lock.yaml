@@ -1,0 +1,26 @@
+apiVersion: v0
+kind: ImagesLock
+metadata:
+  generatedAt: "2026-09-10T09:55:20.291308309Z"
+  generatedBy: SUSE LLC
+chart:
+  name: fluent-bit
+  version: 0.58.2
+  appVersion: 5.1.2
+images:
+  - name: configmap-reload
+    image: dp.apps.rancher.io/containers/configmap-reload:0.15.0-26.7
+    chart: fluent-bit
+    digests:
+      - digest: sha256:5440865792e84541a53b0924a9c747c11ae319f4bd25ce8143a6c0e446f2e81f
+        arch: linux/amd64
+      - digest: sha256:86dccfbede35e5870caf9ec0e0bd12473aaefb7fd6e82148622e8af6ca2d253e
+        arch: linux/arm64
+  - name: fluent-bit
+    image: dp.apps.rancher.io/containers/fluent-bit:5.1.2-7.12
+    chart: fluent-bit
+    digests:
+      - digest: sha256:5053161ed6eb0f5817eff621dbb8dd5d158764d2aaeb8026452de39b3676cf13
+        arch: linux/amd64
+      - digest: sha256:e7cd0a6c1aae2e22f0aa6ff400fd0323d0c26b82e1753c58ac833c4a0b8f7496
+        arch: linux/arm64
