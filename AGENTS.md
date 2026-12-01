@@ -11,3 +11,4 @@
 ## Conventions
 - Never weaken strict parsing. Unknown `ImagesLock` fields, malformed refs, bad digest shape, and wrong `apiVersion`/`kind` must fail loudly — lenient paths (`--allow-unknown`, `--ignore-errors`) were explicitly rejected so schema drift is noticed, not absorbed.
 - Digest pinning is the default and the invariant; tag-based refs only exist behind `--pin=tag` (integrity-degrading, discouraged).
+- Commit messages follow the Conventional Commits format, enforced by the `commitlint` CI job on every PR (`commitlint.config.js`). Example: `feat: add X` or `fix(scope): correct Y`.
