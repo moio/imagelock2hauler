@@ -1,0 +1,40 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended", "customManagers:githubActionsVersions"],
+  "semanticCommits": "enabled",
+  "minimumReleaseAge": "7 days",
+  "minimumReleaseAgeBehaviour": "timestamp-optional",
+  "osvVulnerabilityAlerts": true,
+  "automerge": true,
+  "postUpdateOptions": ["gomodTidyAll", "gomodUpdateImportPaths"],
+  "packageRules": [
+    {
+      "description": "Go toolchain releases routinely carry security fixes: no soak",
+      "matchDepNames": ["go", "golang"],
+      "minimumReleaseAge": null
+    },
+    {
+      "description": "Skip pseudo-version (commit) updates of untagged modules, except vulnerability fixes",
+      "matchManagers": ["gomod"],
+      "matchUpdateTypes": ["digest"],
+      "matchJsonata": [
+        "$not($exists(vulnerabilityFixVersion) or $exists(isVulnerabilityAlert))"
+      ],
+      "enabled": false
+    },
+    {
+      "description": "golang.org/x modules release in sync and go get forces co-updates",
+      "matchManagers": ["gomod"],
+      "matchPackageNames": ["golang.org/x/**"],
+      "groupName": "golang.org/x dependencies"
+    },
+    {
+      "description": "Bump the go directive with minor and major Go releases",
+      "matchManagers": ["gomod"],
+      "matchDepNames": ["go"],
+      "matchDepTypes": ["golang"],
+      "allowedVersions": "/^\\d+\\.\\d+\\.0$/",
+      "rangeStrategy": "bump"
+    }
+  ]
+}
