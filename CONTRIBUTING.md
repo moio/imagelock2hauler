@@ -25,6 +25,10 @@ Below 75% statement coverage in either package means tests were skipped or weake
 - Test through the package's public entry points: `Parse` for `lock`, `Build`/`Emit` for `manifest`.
 - Test fixtures live in `testdata/` at the repo root (`fluent-bit.images-lock.yaml` and its tampered variant). Regenerate them from a live AppCo lock only if the schema genuinely changed; schema drift must be noticed, not absorbed.
 
+## Lint and format
+
+No linter or formatter tooling is configured; `gofmt` is the convention.
+
 ## Build
 
 ```bash
