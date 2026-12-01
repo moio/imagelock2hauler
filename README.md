@@ -60,7 +60,7 @@ OIDC fields, `--ignore-errors`.
 `imagelock2hauler-e2e` runs the full manual verification and records evidence:
 
 ```bash
-export APPCO_USER=… APPCO_TOKEN=…          # AppCo service-account credentials
+export APPCO_USER=… APPCO_TOKEN=…          # AppCo service-account credentials (see AUTH.md)
 
 go build ./cmd/imagelock2hauler-e2e
 ./imagelock2hauler-e2e \
@@ -68,4 +68,5 @@ go build ./cmd/imagelock2hauler-e2e
   --workdir /tmp/e2e
 ```
 
+See [AUTH.md](AUTH.md) for obtaining and handling these credentials.
 Requires crane cosign and hauler on PATH.

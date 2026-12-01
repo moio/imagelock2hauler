@@ -32,6 +32,9 @@ go build ./cmd/imagelock2hauler       # main CLI (stdin lock, stdout manifest)
 go build ./cmd/imagelock2hauler-e2e   # manual e2e verifier, recorded evidence — not automated
 ```
 
+The E2E verifier needs AppCo registry credentials (`APPCO_USER` / `APPCO_TOKEN`) —
+see [AUTH.md](AUTH.md).
+
 ## Generated code
 
 There is no generated code. If that changes, add the regeneration command here.
